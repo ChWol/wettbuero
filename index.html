@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tippspiel 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Dynamischer Flaggen-Hintergrund -->
+  <div class="dynamic-background" id="dynamicBg"></div>
+
+  <div class="app-container">
+    
+    <header class="top-header">
+      <h1>WETTBÜRO 2026</h1>
+      <div id="apiStatus" class="api-status">API VERBUNDEN</div>
+    </header>
+
+    <!-- Suchansicht -->
+    <div id="searchView" class="view-section active">
+      <div class="search-wrapper">
+        <h2 class="search-title">Spiel auswählen</h2>
+        <div class="input-container">
+          <input type="text" id="searchInput" placeholder="Land oder Spiel suchen..." autocomplete="off">
+          <button id="clearSearch" class="clear-btn" style="display: none;">&times;</button>
+        </div>
+        <div id="searchResults" class="search-results"></div>
+      </div>
+    </div>
+
+    <!-- Dashboard Ansicht -->
+    <div id="dashboardView" class="view-section" style="display: none;">
+      
+      <!-- Neues Match suchen im Dashboard -->
+      <div class="dashboard-search">
+        <button id="changeMatchBtn" class="outline-btn">Anderes Spiel wählen</button>
+      </div>
+
+      <!-- Scoreboard -->
+      <div class="scoreboard">
+        <div class="team">
+          <div class="flag" id="flagA"></div>
+          <div class="team-name" id="nameA">Team A</div>
+        </div>
+        
+        <div class="score-center">
+          <div class="score-numbers">
+            <span id="scoreA">0</span>
+            <span class="colon">:</span>
+            <span id="scoreB">0</span>
+          </div>
+          <div class="match-stage" id="matchStage">Gruppenphase</div>
+        </div>
+
+        <div class="team">
+          <div class="flag" id="flagB"></div>
+          <div class="team-name" id="nameB">Team B</div>
+        </div>
+      </div>
+
+      <!-- Simulator -->
+      <div class="simulator">
+        <span class="sim-label">Live-Ergebnis ändern:</span>
+        <div class="sim-controls">
+          <button id="simDecA" class="icon-btn">−</button>
+          <span id="simScoreA" class="sim-val">0</span>
+          <button id="simIncA" class="icon-btn">+</button>
+        </div>
+        <button id="syncApiBtn" class="outline-btn">API Sync</button>
+        <div class="sim-controls">
+          <button id="simDecB" class="icon-btn">−</button>
+          <span id="simScoreB" class="sim-val">0</span>
+          <button id="simIncB" class="icon-btn">+</button>
+        </div>
+      </div>
+
+      <!-- Content Grid -->
+      <div class="content-grid">
+        
+        <!-- Linke Spalte -->
+        <div class="col-left">
+          
+          <!-- Tipp abgeben -->
+          <div class="panel">
+            <h3 class="panel-title">Tipp abgeben</h3>
+            <form id="betForm">
+              <input type="text" id="bettorName" placeholder="Dein Name" required class="full-input">
+              <div class="bet-inputs">
+                <div class="bet-team">
+                  <span id="betNameA" class="bet-label">Team A</span>
+                  <input type="number" id="betScoreA" value="0" min="0" max="99" required class="num-input">
+                </div>
+                <span class="bet-vs">-</span>
+                <div class="bet-team">
+                  <span id="betNameB" class="bet-label">Team B</span>
+                  <input type="number" id="betScoreB" value="0" min="0" max="99" required class="num-input">
+                </div>
+              </div>
+              <button type="submit" class="primary-btn">Tipp speichern</button>
+            </form>
+          </div>
+
+          <!-- Fehlprognosen -->
+          <div class="panel" id="shamePanel">
+            <h3 class="panel-title text-danger">Größte Fehlprognosen</h3>
+            <div id="shameList" class="shame-list">
+              <div class="empty-text">Keine Daten.</div>
+            </div>
+          </div>
+
+          <!-- Punkte Info -->
+          <div class="panel">
+            <h3 class="panel-title">Punkte</h3>
+            <ul class="points-list">
+              <li><span class="pts">3</span> Exaktes Ergebnis</li>
+              <li><span class="pts">2</span> Tendenz & Differenz</li>
+              <li><span class="pts">1</span> Nur Tendenz</li>
+              <li><span class="pts">0</span> Falsch</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Rechte Spalte -->
+        <div class="col-right">
+          
+          <!-- Rangliste -->
+          <div class="panel">
+            <div class="panel-header">
+              <h3 class="panel-title">Rangliste</h3>
+              <button id="clearBetsBtn" class="danger-text-btn">Alle löschen</button>
+            </div>
+            
+            <table class="minimal-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Tipp</th>
+                  <th>Diff</th>
+                  <th>Punkte</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardBody">
+                <tr><td colspan="5" class="empty-text text-center">Keine Tipps vorhanden.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
